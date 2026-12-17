@@ -1,10 +1,22 @@
+import nltk
 import textstat
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics import jaccard_score
 import numpy as np
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
 
-llm_eval = Ollama(model="llama3")
+llm_eval = OllamaLLM(model="llama3")
+
+def _reading_ease(text):
+    # Do not let a missing optional dictionary block an otherwise local run.
+    for path in ("corpora/cmudict", "corpora/cmudict.zip"):
+        try:
+            nltk.data.find(path)
+            return textstat.flesch_reading_ease(text)
+        except LookupError:
+            continue
+    return None
+
 
 def analyze_response(text):
     words = text.split()
@@ -13,7 +25,7 @@ def analyze_response(text):
         "length": len(text),
         "word_count": len(words),
         "lexical_richness": len(unique_words) / len(words) if words else 0,
-        "flesch_reading_ease": textstat.flesch_reading_ease(text)
+        "flesch_reading_ease": _reading_ease(text)
     }
 
 def jaccard_consistency(responses):

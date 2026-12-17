@@ -2,7 +2,7 @@
 All prompt templates for different prompting strategies.
 """
 
-from langchain.prompts import PromptTemplate, FewShotPromptTemplate
+from langchain_core.prompts import PromptTemplate, FewShotPromptTemplate
 
 # === TASK-ONLY PROMPT ===
 stance_prompt = PromptTemplate(

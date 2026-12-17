@@ -25,7 +25,7 @@ Python CLI tool for exploring and evaluating prompt engineering techniques using
 
 ## ⚙️ Requirements
 
-- Python 3.10+
+- Python 3.11 or 3.12 recommended
 - [Ollama](https://ollama.com) installed and running locally
 - A supported local model like `llama3` pulled via Ollama:
 ```
@@ -39,18 +39,18 @@ ollama pull llama3
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/yourusername/prompt-engineering-cli.git
-cd prompt-engineering-cli
+git clone https://github.com/mblystad/LLamaPromptevaluationBETA.git
+cd LLamaPromptevaluationBETA
 python -m venv .venv
 source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ````
 
 ---
 
 ## 🚀 Usage
 
-Run the main CLI script:
+Start Ollama if it is not already running (for example, `ollama serve` in another terminal), then run the CLI:
 
 ```bash
 python main.py
@@ -62,9 +62,7 @@ You'll be prompted to enter:
 2. A role/persona (e.g., "Be a Russian literary critic")
 3. A few-shot hint string (e.g., "symbolism: morality: psychology")
 
-All chains will generate responses and write the outputs + evaluation to:
-
-* `evaluation_summary.txt`
+The CLI writes responses and its model-generated evaluation to `results_YYYY-MM-DD_HH-MM-SS.txt` in the current directory. The evaluation is not an independent quality measure.
 
 ---
 
@@ -76,7 +74,7 @@ All chains will generate responses and write the outputs + evaluation to:
 ├── evaluation.py      # Qualitative + consistency evaluation logic
 ├── utils.py           # Scoring and formatting utilities
 ├── main.py            # CLI entry point
-├── evaluation_summary.txt  # Output file
+├── results_*.txt      # Output file (generated)
 └── README.md
 ```
 
@@ -86,9 +84,19 @@ All chains will generate responses and write the outputs + evaluation to:
 
 * 🔄 **To add your own technique**, edit `chains.py` and register it in `main.py`.
 * 💬 **Change the evaluation logic** in `evaluation.py` to use your own rubric.
-* 🧪 **Swap the model** via the `Ollama(model="...")` line in `chains.py`.
+* 🧪 **Swap the model** by updating `OllamaLLM(model="...")` in both `chains.py` and `evaluation.py` after pulling the new model.
 
 ---
+
+## Optional readability data
+
+The report still runs without the English pronunciation dictionary; Flesch Reading Ease will show as unavailable. To enable it, run `python -m nltk.downloader cmudict` once with internet access.
+
+Run the CLI smoke test without a real Ollama model: `python -m unittest discover -s tests -v`.
+
+## Optional Hugging Face helper
+
+The CLI uses Ollama only. Install `requirements-huggingface.txt` separately if you want to experiment with `llm.py`; that helper may download model weights and is not used by `main.py`.
 
 ## 🤝 Credits
 

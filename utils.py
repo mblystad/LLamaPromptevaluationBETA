@@ -16,7 +16,8 @@ def save_results(prompt: str, results: dict, evaluations: dict, output_dir: str 
                 f.write(f"[Response {idx}]:\n{resp.strip()}\n\n")
             f.write(">>> Analysis:\n")
             for key, val in data['analysis'].items():
-                f.write(f"- {key.replace('_', ' ').capitalize()}: {val:.2f}\n")
+                formatted = f"{val:.2f}" if val is not None else "Unavailable"
+                f.write(f"- {key.replace('_', ' ').capitalize()}: {formatted}\n")
             f.write(f"- Jaccard Consistency: {data['consistency']:.2f}\n\n")
 
         f.write("=== QUALITATIVE EVALUATION ===\n\n")
